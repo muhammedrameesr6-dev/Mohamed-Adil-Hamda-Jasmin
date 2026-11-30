@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://raw.githubusercontent.com/muhammedrameesr6-dev/Mohamed-Adil-Hamda-Jasmin/main/thumbnail.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-ivory: #faf7f2;
@@ -153,6 +153,28 @@
       pointer-events: none;
     }
 
+    .initial-arabic-monogram {
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      top: 66%;
+      height: 13%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      direction: rtl;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      font-family: "Aref Ruqaa", Georgia, serif;
+      font-size: clamp(46px, 11vw, 58px);
+      font-weight: 700;
+      color: #8c7862;
+      letter-spacing: -0.06em;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75), 0 3px 8px rgba(94, 78, 62, 0.16);
+    }
+
     .initial-arabic-block {
       position: absolute;
       left: 22%;
@@ -244,21 +266,19 @@
     }
 
     .reveal-name {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(32px, 8vw, 42px);
-      font-weight: 500;
-      font-style: italic;
+      font-family: "Great Vibes", "Cormorant Garamond", cursive;
+      font-size: clamp(36px, 9vw, 48px);
+      font-weight: 400;
       color: #7a6652;
-      line-height: 1.08;
+      line-height: 1.12;
       text-shadow: 0 2px 6px rgba(94, 78, 62, 0.14);
     }
 
     .reveal-amp {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 28px;
-      font-style: italic;
+      font-family: "Great Vibes", "Cormorant Garamond", cursive;
+      font-size: 32px;
       color: #a68c69;
-      margin: 8px 0;
+      margin: 4px 0;
     }
 
     .reveal-save {
@@ -555,7 +575,31 @@
       line-height: 1.35;
     }
 
-    /* 4. Venue & Location */
+    /* 4. VENUE & LOCATION */
+    .venue-arch-wrap {
+      position: relative;
+      max-width: 380px;
+      margin: 0 auto 22px;
+    }
+
+    .venue-arch-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.3;
+      border-radius: 50% 50% 18px 18px / 48% 48% 18px 18px;
+      overflow: hidden;
+      border: 4px solid rgba(255, 253, 249, 0.95);
+      box-shadow: 0 18px 40px rgba(72, 56, 40, 0.14), 0 0 0 1px var(--gold-soft);
+      background: #efe8dd;
+    }
+
+    .venue-arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .venue-address {
       font-size: 18px;
       color: var(--ink-secondary);
@@ -812,7 +856,69 @@
       color: var(--ink-secondary);
     }
 
-    /* 6. Squad Check-in – RSVP */
+    /* 6. Squad Check-in – Big Button */
+    .checkin-sub {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .coming-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 340px;
+      padding: 18px 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(184, 152, 103, 0.45);
+      background: linear-gradient(135deg, #d896a3 0%, #c17b89 100%);
+      color: #fffdf9;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(193, 123, 137, 0.34), 0 4px 0 #a36270;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.3s ease;
+    }
+
+    .coming-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(193, 123, 137, 0.4), 0 6px 0 #a36270;
+    }
+
+    .coming-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 12px rgba(193, 123, 137, 0.3), 0 2px 0 #a36270;
+    }
+
+    .coming-btn.is-confirmed {
+      background: linear-gradient(135deg, #8b7355 0%, #6b563e 100%);
+      box-shadow: 0 10px 26px rgba(94, 78, 62, 0.28), 0 4px 0 #4f3f2d;
+    }
+
+    .checkin-note {
+      margin-top: 22px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .petal-burst {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 0 50% 50%;
+      pointer-events: none;
+      z-index: 120;
+    }
     .rsvp-form {
       display: flex;
       flex-direction: column;
@@ -947,7 +1053,8 @@
   <!-- EXISTING HERO SECTION (PRESERVED) -->
   <section class="hero-section" id="hero">
     <main class="card-stage" id="stage">
-      <img class="bg-layer" src="bg.jpg?v=2" alt="Mohammed Adil and Hamda Jasmine Wedding Invitation Background" />
+      <img class="bg-layer" src="bg.jpg?v=3" alt="Mohammed Adil and Hamda Jasmine Wedding Invitation Background" />
+      <div class="initial-arabic-monogram" lang="ar" dir="rtl" aria-label="Adil and Hamda Arabic Initials">ع ح</div>
       <div class="initial-arabic-block" lang="ar" dir="rtl">
         <p class="initial-arabic-names">محمد عادل وحمدة ياسمين</p>
         <p class="initial-arabic-date">٢٥ ديسمبـــــــر ٢٠٢٦</p>
@@ -1069,6 +1176,12 @@
       <h2 class="section-title">Retaj Salwa Resort &amp; Spa</h2>
       <div class="ornament-divider"><span class="ornament-diamond"></span></div>
 
+      <div class="venue-arch-wrap">
+        <div class="venue-arch-frame">
+          <img src="retaj-salwa.jpg" alt="Retaj Salwa Resort & Spa courtyard at sunset" loading="lazy" />
+        </div>
+      </div>
+
       <p class="venue-address">Salwa Road, Abu Nakhlah, Exit 31.</p>
 
       <div class="map-frame-wrap">
@@ -1172,43 +1285,12 @@
     <!-- 6. SQUAD CHECK-IN – RSVP -->
     <section class="section-card reveal" id="rsvp">
       <p class="eyebrow">Squad Check-In</p>
-      <h2 class="section-title">ARE YOU COMING?</h2>
+      <h2 class="section-title">Are you coming?</h2>
       <div class="ornament-divider"><span class="ornament-diamond"></span></div>
 
-      <form class="rsvp-form" id="rsvpForm">
-        <div class="form-group">
-          <label for="guestName">Guest Name</label>
-          <input class="form-control" id="guestName" name="guestName" type="text" placeholder="Your full name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="attendance">Attendance Confirmation</label>
-          <select class="form-control" id="attendance" name="attendance" required>
-            <option value="Joyfully Accepts">Joyfully Accepts — Wouldn't miss it!</option>
-            <option value="Regretfully Declines">Regretfully Declines — Sending duas from afar</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="guestCount">Number of Guests</label>
-          <input class="form-control" id="guestCount" name="guestCount" type="number" min="1" max="10" value="1" required />
-        </div>
-
-        <div class="form-group">
-          <label for="guestMessage">Personal Message</label>
-          <textarea class="form-control" id="guestMessage" name="guestMessage" rows="3" placeholder="Leave a warm dua or note for Adil &amp; Hamda..."></textarea>
-        </div>
-
-        <button class="btn-primary" type="submit">Confirm Squad Check-In</button>
-        <p class="demo-badge">Frontend demonstration — RSVP responses are saved locally in your browser.</p>
-      </form>
-
-      <div class="rsvp-success" id="rsvpSuccess" aria-live="polite">
-        <h3 class="person-name" style="font-size: 28px; margin-bottom: 8px;">Shukran! Check-In Recorded</h3>
-        <p class="lineage-text" id="rsvpSummaryText"></p>
-        <p class="demo-badge" style="margin-top: 10px;">Frontend demonstration — saved locally in your browser.</p>
-        <button class="btn-primary" id="rsvpResetBtn" type="button" style="margin-top: 16px;">Update Response</button>
-      </div>
+      <p class="checkin-sub">Tap the big button. The roses are watching.</p>
+      <button class="coming-btn" id="comingBtn" type="button">I'm coming!</button>
+      <p class="checkin-note">This button only celebrates on your phone. Message Adil too so he can count you in.</p>
     </section>
 
     <!-- 8. FINAL CLOSING SECTION -->
@@ -1393,44 +1475,45 @@
     })();
 
     /* =====================================================
-       6. SQUAD CHECK-IN – RSVP (FRONTEND DEMO)
+       6. SQUAD CHECK-IN – CELEBRATION BUTTON
        ===================================================== */
     (function () {
-      const STORAGE_KEY = "adil_hamda_rsvp_demo";
-      const form = document.getElementById("rsvpForm");
-      const successBox = document.getElementById("rsvpSuccess");
-      const summaryText = document.getElementById("rsvpSummaryText");
-      const resetBtn = document.getElementById("rsvpResetBtn");
+      const btn = document.getElementById("comingBtn");
+      const colors = ["#e8b4be", "#d896a3", "#d4af73", "#f0dfd0", "#b89867"];
 
-      function renderConfirmation(data) {
-        const msgPart = data.message ? ` — "${data.message}"` : "";
-        summaryText.textContent = `${data.name} (${data.attendance}, ${data.guests} guest${Number(data.guests) > 1 ? "s" : ""})${msgPart}`;
-        form.style.display = "none";
-        successBox.classList.add("is-visible");
+      function celebrate(x, y) {
+        for (let i = 0; i < 28; i++) {
+          const p = document.createElement("span");
+          p.className = "petal-burst";
+          p.style.left = `${x}px`;
+          p.style.top = `${y}px`;
+          p.style.background = colors[i % colors.length];
+          document.body.appendChild(p);
+
+          const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.4;
+          const dist = 60 + Math.random() * 110;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 30;
+          const rot = Math.random() * 360;
+
+          const anim = p.animate(
+            [
+              { transform: "translate(-50%, -50%) scale(0.5) rotate(0deg)", opacity: 1 },
+              { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+            ],
+            { duration: 900 + Math.random() * 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+          );
+          anim.onfinish = () => p.remove();
+        }
       }
 
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) renderConfirmation(JSON.parse(saved));
-      } catch (_) {}
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const data = {
-          name: document.getElementById("guestName").value.trim(),
-          attendance: document.getElementById("attendance").value,
-          guests: document.getElementById("guestCount").value,
-          message: document.getElementById("guestMessage").value.trim()
-        };
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (_) {}
-        renderConfirmation(data);
-      });
-
-      resetBtn.addEventListener("click", () => {
-        successBox.classList.remove("is-visible");
-        form.style.display = "flex";
+      btn.addEventListener("click", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+        celebrate(cx, cy);
+        btn.classList.add("is-confirmed");
+        btn.textContent = "Yay! See you on 25th Dec!";
       });
     })();
 
