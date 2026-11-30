@@ -1714,6 +1714,18 @@
             onReady: function () {
               ytReady = true;
               tryPlay();
+              // If browser blocked unmuted autoplay on open, start muted immediately so it's pre-buffered
+              setTimeout(() => {
+                if (wantPlay && !userPaused && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
+                  const st = ytPlayer.getPlayerState();
+                  if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+                    try {
+                      ytPlayer.mute();
+                      ytPlayer.playVideo();
+                    } catch (_) {}
+                  }
+                }
+              }, 350);
             },
             onStateChange: function (e) {
               if (e.data === YT.PlayerState.PLAYING) {
@@ -1724,14 +1736,14 @@
         });
       };
 
-      // Fallback for mobile/desktop browsers that block unmuted autoplay until first interaction
+      // Unlock/unmute immediately on first tap, touch, scroll, or key press
       function unlockOnFirstGesture(e) {
         if (e.target && btn.contains(e.target)) return;
         if (!userPaused && wantPlay) {
           tryPlay();
         }
       }
-      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+      ["pointerdown", "touchstart", "click", "scroll", "wheel", "keydown"].forEach((evt) => {
         document.addEventListener(evt, unlockOnFirstGesture, { passive: true, once: true });
       });
 
