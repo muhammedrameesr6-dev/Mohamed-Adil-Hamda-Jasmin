@@ -1155,9 +1155,9 @@
   <div id="ytMusicWrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;bottom:0;left:0;" aria-hidden="true">
     <div id="ytMusicPlayer"></div>
   </div>
-  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Toggle ambient wedding music">
+  <button class="music-toggle is-playing" id="musicToggle" type="button" aria-pressed="true" aria-label="Toggle ambient wedding music">
     <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span id="musicLabel">Music: Off</span>
+    <span id="musicLabel">Music: On</span>
   </button>
 
   <!-- EXISTING HERO SECTION (PRESERVED) -->
@@ -1666,7 +1666,7 @@
     })();
 
     /* =====================================================
-       7. YOUTUBE BACKGROUND MUSIC (__vGpjkWlcs)
+       7. YOUTUBE BACKGROUND MUSIC (__vGpjkWlcs) - AUTOPLAY
        ===================================================== */
     (function () {
       const VIDEO_ID = "__vGpjkWlcs";
@@ -1674,7 +1674,23 @@
       const label = document.getElementById("musicLabel");
       let ytPlayer = null;
       let ytReady = false;
-      let wantPlay = false;
+      let wantPlay = true;
+      let userPaused = false;
+
+      function setUi(playing) {
+        btn.classList.toggle("is-playing", playing);
+        btn.setAttribute("aria-pressed", String(playing));
+        label.textContent = playing ? "Music: On" : "Music: Off";
+      }
+
+      function tryPlay() {
+        if (!ytReady || !ytPlayer || !wantPlay || userPaused) return;
+        try {
+          if (typeof ytPlayer.unMute === "function") ytPlayer.unMute();
+          if (typeof ytPlayer.setVolume === "function") ytPlayer.setVolume(80);
+          if (typeof ytPlayer.playVideo === "function") ytPlayer.playVideo();
+        } catch (_) {}
+      }
 
       // Load YouTube IFrame Player API
       const tag = document.createElement("script");
@@ -1687,7 +1703,7 @@
           width: "1",
           videoId: VIDEO_ID,
           playerVars: {
-            autoplay: 0,
+            autoplay: 1,
             controls: 0,
             loop: 1,
             playlist: VIDEO_ID,
@@ -1697,27 +1713,37 @@
           events: {
             onReady: function () {
               ytReady = true;
-              if (wantPlay) {
-                ytPlayer.playVideo();
+              tryPlay();
+            },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) {
+                setUi(true);
               }
             }
           }
         });
       };
 
+      // Fallback for mobile/desktop browsers that block unmuted autoplay until first interaction
+      function unlockOnFirstGesture(e) {
+        if (e.target && btn.contains(e.target)) return;
+        if (!userPaused && wantPlay) {
+          tryPlay();
+        }
+      }
+      ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
+        document.addEventListener(evt, unlockOnFirstGesture, { passive: true, once: true });
+      });
+
       btn.addEventListener("click", () => {
         wantPlay = !wantPlay;
         if (wantPlay) {
-          btn.classList.add("is-playing");
-          btn.setAttribute("aria-pressed", "true");
-          label.textContent = "Music: On";
-          if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
-            ytPlayer.playVideo();
-          }
+          userPaused = false;
+          setUi(true);
+          tryPlay();
         } else {
-          btn.classList.remove("is-playing");
-          btn.setAttribute("aria-pressed", "false");
-          label.textContent = "Music: Off";
+          userPaused = true;
+          setUi(false);
           if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
             ytPlayer.pauseVideo();
           }
