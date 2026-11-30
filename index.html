@@ -123,17 +123,19 @@
        ===================================================== */
     .hero-section {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px 14px;
+      padding: 12px 14px;
     }
 
     .card-stage {
       position: relative;
       width: 100%;
-      max-width: 430px;
+      max-width: min(430px, 92vw);
+      max-height: calc(100dvh - 24px);
       aspect-ratio: 9 / 16;
       border-radius: 22px;
       overflow: hidden;
@@ -307,33 +309,47 @@
     }
 
     .scroll-cue {
-      margin-top: 16px;
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 6px;
       text-decoration: none;
-      color: var(--ink-secondary);
+      color: #6d5b48;
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(184, 152, 103, 0.4);
+      padding: 7px 16px;
+      border-radius: 999px;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 11px;
-      letter-spacing: 0.18em;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      opacity: 0.85;
-      transition: opacity 0.2s ease;
+      box-shadow: 0 4px 16px rgba(72, 56, 40, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
 
     .scroll-cue:hover {
-      opacity: 1;
+      background: #fffdf9;
+      transform: translateX(-50%) translateY(-2px);
+      box-shadow: 0 6px 20px rgba(72, 56, 40, 0.18);
     }
 
     .scroll-cue-arrow {
-      font-size: 15px;
-      animation: floatDown 2s ease-in-out infinite;
+      font-size: 13px;
+      animation: floatDown 1.8s ease-in-out infinite;
     }
 
     @keyframes floatDown {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
+      50% { transform: translateY(4px); }
     }
 
     /* =====================================================
@@ -1152,8 +1168,14 @@
 </head>
 <body>
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
-  <div id="ytMusicWrap" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;bottom:0;left:0;" aria-hidden="true">
-    <div id="ytMusicPlayer"></div>
+  <div id="ytMusicWrap" style="position:fixed;top:-500px;left:-500px;width:320px;height:240px;opacity:0.01;pointer-events:none;z-index:-1;" aria-hidden="true">
+    <iframe id="ytMusicFrame"
+      width="320"
+      height="240"
+      src="https://www.youtube.com/embed/__vGpjkWlcs?enablejsapi=1&autoplay=1&mute=0&controls=0&loop=1&playlist=__vGpjkWlcs&playsinline=1"
+      allow="autoplay; encrypted-media"
+      title="Wedding Music">
+    </iframe>
   </div>
   <button class="music-toggle is-playing" id="musicToggle" type="button" aria-pressed="true" aria-label="Toggle ambient wedding music">
     <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -1179,13 +1201,13 @@
         <img class="car-sprite" src="car.png" alt="Bride and Groom in Vintage Convertible" />
       </div>
 
+      <a href="#invitation" class="scroll-cue">
+        <span>Scroll to Invitation</span>
+        <span class="scroll-cue-arrow">↓</span>
+      </a>
+
       <button class="replay-btn" id="replayBtn" type="button" aria-label="Replay car animation">↻ Replay</button>
     </main>
-
-    <a href="#invitation" class="scroll-cue">
-      <span>Scroll to Invitation</span>
-      <span class="scroll-cue-arrow">↓</span>
-    </a>
   </section>
 
   <!-- CONTINUING WEDDING WEBSITE SECTIONS -->
@@ -1698,34 +1720,13 @@
       document.head.appendChild(tag);
 
       window.onYouTubeIframeAPIReady = function () {
-        ytPlayer = new YT.Player("ytMusicPlayer", {
-          height: "1",
-          width: "1",
-          videoId: VIDEO_ID,
-          playerVars: {
-            autoplay: 1,
-            controls: 0,
-            loop: 1,
-            playlist: VIDEO_ID,
-            playsinline: 1,
-            rel: 0
-          },
+        ytPlayer = new YT.Player("ytMusicFrame", {
           events: {
             onReady: function () {
               ytReady = true;
               tryPlay();
-              // If browser blocked unmuted autoplay on open, start muted immediately so it's pre-buffered
-              setTimeout(() => {
-                if (wantPlay && !userPaused && ytPlayer && typeof ytPlayer.getPlayerState === "function") {
-                  const st = ytPlayer.getPlayerState();
-                  if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
-                    try {
-                      ytPlayer.mute();
-                      ytPlayer.playVideo();
-                    } catch (_) {}
-                  }
-                }
-              }, 350);
+              setTimeout(tryPlay, 200);
+              setTimeout(tryPlay, 800);
             },
             onStateChange: function (e) {
               if (e.data === YT.PlayerState.PLAYING) {
@@ -1736,15 +1737,15 @@
         });
       };
 
-      // Unlock/unmute immediately on first tap, touch, scroll, or key press
-      function unlockOnFirstGesture(e) {
-        if (e.target && btn.contains(e.target)) return;
+      // Ensure audio plays as soon as ANY interaction or touch happens
+      function unlockAudio(e) {
+        if (e && e.target && btn.contains(e.target)) return;
         if (!userPaused && wantPlay) {
           tryPlay();
         }
       }
-      ["pointerdown", "touchstart", "click", "scroll", "wheel", "keydown"].forEach((evt) => {
-        document.addEventListener(evt, unlockOnFirstGesture, { passive: true, once: true });
+      ["pointerdown", "touchstart", "click", "pointermove", "mousemove", "keydown", "scroll", "wheel"].forEach((evt) => {
+        window.addEventListener(evt, unlockAudio, { passive: true });
       });
 
       btn.addEventListener("click", () => {
